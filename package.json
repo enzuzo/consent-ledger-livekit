@@ -1,0 +1,91 @@
+{
+  "name": "consent-ledger-livekit",
+  "version": "1.0.0",
+  "description": "Enzuzo Consent Ledger integration for LiveKit with per-participant recording consent, receipt confirmation, and withdrawal handling.",
+  "private": true,
+  "author": "Enzuzo Inc.",
+  "license": "MIT",
+  "homepage": "https://github.com/enzuzo/consent-ledger-livekit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzuzo/consent-ledger-livekit.git"
+  },
+  "keywords": [
+    "consent",
+    "recording",
+    "livekit",
+    "egress",
+    "enzuzo",
+    "ledger",
+    "typescript",
+    "sqlite",
+    "drizzle"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./livekit": {
+      "types": "./dist/livekit/index.d.ts",
+      "default": "./dist/livekit/index.js"
+    },
+    "./drizzle": {
+      "types": "./dist/drizzle/index.d.ts",
+      "default": "./dist/drizzle/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "drizzle",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/ledger.md",
+    "docs/recording.md",
+    "docs/storage.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\" \"demo/tests/**/*.test.ts\"",
+    "drizzle:generate": "drizzle-kit generate --config drizzle.sqlite.config.ts",
+    "meeting-demo:server": "node --env-file=.env --import tsx demo/server/index.ts",
+    "meeting-demo:local": "npm --prefix demo run build && node --import tsx demo/server/local.ts",
+    "meeting-demo:local-media": "npm --prefix demo run build && node --env-file=.env --import tsx demo/server/local.ts --media",
+    "meeting-demo:admin": "node --env-file=.env --import tsx demo/server/admin.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "drizzle-orm": "^0.45.0",
+    "livekit-server-sdk": "^2.19.1"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    },
+    "livekit-server-sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "^24.0.0",
+    "better-sqlite3": "13.0.3",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "livekit-server-sdk": "2.19.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true
+  }
+}

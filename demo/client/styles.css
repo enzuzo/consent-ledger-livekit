@@ -1,0 +1,2086 @@
+/* Fonts: Geist and Geist Mono, self-hosted (the page's Content Security Policy allows only 'self'). */
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tokens */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --text: #171717;
+  --on-text: #ffffff;
+  --muted: #666666;
+  --placeholder: #a3a3a3;
+  --border: #ebebeb;
+  --border-strong: #e5e5e5;
+  --success: #107d32;
+  --success-bg: #e8f7ec;
+  --danger: #cb2a2f;
+  --danger-bg: #fdeceb;
+  --danger-border: #f5c6c4;
+  --warning: #a35200;
+  --warning-bg: #fff4d6;
+  --info: #0068d6;
+  --info-bg: #ebf5ff;
+  --stage: #0a0a0a;
+  --stage-text: #ededed;
+  --focus: #0068d6;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --content: 1140px;
+  --gutter: 24px;
+  --sans: "Geist", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode: follows the system setting until the viewer picks one with the navbar toggle,
+   which sets data-theme on <html>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-2: #1f1f1f;
+    --text: #ededed;
+    --on-text: #0a0a0a;
+    --muted: #a1a1a1;
+    --placeholder: #707070;
+    --border: #262626;
+    --border-strong: #333333;
+    --success: #5bd07c;
+    --success-bg: #0d2615;
+    --danger: #ff6b70;
+    --danger-bg: #2b1112;
+    --danger-border: #5a2426;
+    --warning: #f5a742;
+    --warning-bg: #2b1d06;
+    --info: #52a8ff;
+    --info-bg: #0b2140;
+    --stage: #000000;
+    --focus: #52a8ff;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #1f1f1f;
+  --text: #ededed;
+  --on-text: #0a0a0a;
+  --muted: #a1a1a1;
+  --placeholder: #707070;
+  --border: #262626;
+  --border-strong: #333333;
+  --success: #5bd07c;
+  --success-bg: #0d2615;
+  --danger: #ff6b70;
+  --danger-bg: #2b1112;
+  --danger-border: #5a2426;
+  --warning: #f5a742;
+  --warning-bg: #2b1d06;
+  --info: #52a8ff;
+  --info-bg: #0b2140;
+  --stage: #000000;
+  --focus: #52a8ff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hidden tab panels stay hidden even where a class sets a display. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--info);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.detail.mono {
+  font-size: 11px;
+}
+
+.icon {
+  flex: none;
+}
+
+/* Buttons. :where() keeps the base rule at zero specificity, so LiveKit's own lk- buttons keep their look. */
+
+:where(button:not([class*="lk-"])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.primary {
+  background: var(--text);
+  color: var(--on-text);
+}
+
+button.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--text) 82%, var(--bg));
+}
+
+button.secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+button.secondary:not(:disabled):hover {
+  background: var(--surface-2);
+}
+
+button.danger {
+  background: var(--surface);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+button.danger:not(:disabled):hover {
+  background: var(--danger-bg);
+}
+
+button.small {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+button.link {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--info);
+  font-size: inherit;
+}
+
+button.link:not(:disabled):hover {
+  text-decoration: underline;
+}
+
+/* Form fields */
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: var(--placeholder);
+}
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+}
+
+input[readonly] {
+  background: var(--surface-2);
+}
+
+/* Pills and tags */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.pill-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.pill-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.pill-info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.pill-dark {
+  background: var(--text);
+  color: var(--on-text);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Messages */
+
+.info,
+.warning,
+.error {
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  font-size: 13px;
+}
+
+.info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Full-width banners under the navbar. The text lines up with the page content. */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.banner .icon {
+  margin-top: 2px;
+}
+
+.banner.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.banner.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.guest-notice {
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Cards */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.card.pad {
+  padding: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+thead th {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody th,
+tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+/* Guests choose their own names, so a long one breaks instead of widening its table. */
+tbody th[scope="row"] {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+:where(.tabs) [role="tab"] {
+  position: relative;
+  height: 40px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--text);
+}
+
+.tabs [role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Navbar */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: var(--content);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.topbar-tabs {
+  min-height: 0;
+}
+
+.topbar-tabs .tabs {
+  border-bottom: none;
+  margin-left: -8px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wordmark {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.slash {
+  color: var(--placeholder);
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.who-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--on-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.skeleton {
+  display: inline-block;
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+.skeleton-avatar {
+  width: 24px;
+  height: 24px;
+}
+
+.skeleton-name {
+  width: 68px;
+  height: 12px;
+}
+
+.skeleton-pill {
+  width: 40px;
+  height: 18px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.connection.tone-warning {
+  color: var(--warning);
+}
+
+.connection-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.spinner {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Page layout */
+
+.page {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 32px var(--gutter) 64px;
+}
+
+.page > *,
+.page [role="tabpanel"] > * {
+  min-width: 0;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.lead {
+  max-width: 560px;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sign in and Join as a guest */
+
+.access {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 424px;
+  margin: 0 auto;
+  padding: 12vh var(--gutter) 64px;
+}
+
+.access-card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.access-card h2 {
+  font-size: 20px;
+}
+
+.field .hint {
+  margin-top: 8px;
+}
+
+.access-card button.primary {
+  width: 100%;
+}
+
+.access-card button.link {
+  justify-self: center;
+}
+
+/* Waiting for a meeting */
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.empty-state h1 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+/* Shared page pieces */
+
+.stack {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.stack > * {
+  min-width: 0;
+}
+
+.subtle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.strong {
+  font-weight: 500;
+}
+
+.ok-text {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.ok-mark {
+  display: inline-flex;
+  color: var(--success);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.empty-card {
+  color: var(--muted);
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 16px 20px;
+}
+
+.card-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Meetings list: the whole row opens the meeting; the name is the real button. */
+
+.row-links tbody tr {
+  cursor: pointer;
+}
+
+.row-links tbody tr:hover {
+  background: var(--bg);
+}
+
+.row-link {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  white-space: normal;
+}
+
+.row-link:focus-visible {
+  outline: none;
+}
+
+.row-links tbody tr:has(.row-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.chevron {
+  width: 40px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Meeting page */
+
+.overview {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.details {
+  display: grid;
+  gap: 16px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px 24px;
+}
+
+.facts dt {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.facts dd {
+  font-weight: 500;
+}
+
+.facts .mono {
+  font-weight: 400;
+}
+
+/* New meeting dialog */
+
+.modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.modal-body {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Guests */
+
+.guests .new-row {
+  background: color-mix(in srgb, var(--info-bg) 40%, var(--surface));
+}
+
+.link-cell {
+  min-width: 300px;
+}
+
+.copy-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.copy-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  text-overflow: ellipsis;
+}
+
+.copy-note {
+  margin-top: 6px;
+  padding: 4px 8px;
+}
+
+.cell-action {
+  text-align: right;
+}
+
+/* Live call stage (LiveKit keeps its own dark controls) */
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: var(--stage);
+  color: var(--stage-text);
+}
+
+.stage.live {
+  place-items: stretch;
+  min-height: 460px;
+  padding: 10px;
+}
+
+.stage.live > .stage-empty {
+  place-self: center;
+}
+
+.stage-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 420px;
+  color: #a1a1a1;
+  text-align: center;
+}
+
+.stage-title {
+  color: var(--stage-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stage-empty button.primary {
+  margin-top: 8px;
+  background: #ededed;
+  color: #0a0a0a;
+}
+
+.stage-empty button.primary:not(:disabled):hover {
+  background: #ffffff;
+}
+
+.media-room {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  --lk-bg: var(--stage);
+  --lk-bg2: #1c1c1c;
+  --lk-border-radius: 6px;
+}
+
+.media-grid {
+  flex: 1;
+  min-height: 320px;
+}
+
+.stage-message {
+  margin: 8px;
+  color: var(--stage-text);
+}
+
+/* Participant: Meeting tab */
+
+.meeting-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.consent {
+  display: grid;
+  gap: 14px;
+}
+
+.notice-version {
+  margin-top: 4px;
+}
+
+.notice {
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.saved-choice {
+  color: var(--muted);
+}
+
+.saved-choice strong {
+  margin-left: 4px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choices button {
+  width: 100%;
+}
+
+.summary {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.summary dl {
+  display: grid;
+  gap: 6px;
+}
+
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-align: right;
+}
+
+button.with-icon {
+  justify-self: start;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* Participant: Your consent record tab */
+
+/* Status on top, the consent history table under it. */
+.record-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.record-grid > * {
+  min-width: 0;
+}
+
+.status-card {
+  display: grid;
+  gap: 16px;
+}
+
+.card-header.spread {
+  justify-content: space-between;
+}
+
+.history-footer {
+  display: grid;
+  gap: 12px;
+}
+
+.history-footer .earlier {
+  padding-top: 0;
+  border-top: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+.rows {
+  display: grid;
+  gap: 14px;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 4px 16px;
+}
+
+.rows dt {
+  color: var(--muted);
+}
+
+.rows dd {
+  font-weight: 500;
+}
+
+.rows .detail {
+  margin-top: 2px;
+}
+
+.facts-rows {
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.facts-rows dt,
+.facts-rows dd {
+  font-size: 13px;
+}
+
+.facts-rows dd {
+  font-weight: 400;
+}
+
+.earlier {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+ul.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 900px) {
+  .meeting-grid,
+  .record-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rows > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Narrow screens */
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .topbar-row:first-child {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Recordings tab */
+
+.section-intro {
+  max-width: 600px;
+}
+
+a.external {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.external:hover {
+  text-decoration: underline;
+}
+
+/* Dismissible banners */
+
+.banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner .banner-close {
+  width: 24px;
+  height: 24px;
+  margin: -2px -4px -2px 8px;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.banner .banner-close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 1;
+}
+
+/* Meetings: first-run empty state, a faded table outline with the call to action on top */
+
+.empty-preview {
+  position: relative;
+}
+
+.skeleton-table .skeleton {
+  background: var(--border);
+}
+
+.skeleton-head,
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.skeleton-head {
+  height: 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.skeleton-row {
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skeleton-row:last-child {
+  border-bottom: none;
+}
+
+.skeleton-cell {
+  width: 72%;
+  height: 10px;
+}
+
+.skeleton-cell.wide {
+  width: 48%;
+}
+
+.skeleton-cell.pill {
+  width: 52px;
+  height: 20px;
+}
+
+.empty-overlay {
+  position: absolute;
+  inset: 40px 0 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px;
+  background: radial-gradient(ellipse 340px 120px at center, var(--surface) 55%, transparent 100%);
+  text-align: center;
+}
+
+.empty-overlay button {
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .skeleton-head,
+  .skeleton-row {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .skeleton-head span:nth-child(n + 3),
+  .skeleton-row span:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* Navbar: who is signed in, as one light-grey pill (avatar, name, role) */
+
+.who-pill {
+  gap: 10px;
+  height: 34px;
+  padding: 0 16px 0 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.who-pill .who-name {
+  font-size: 13px;
+}
+
+.who-role {
+  padding-left: 10px;
+  border-left: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.with-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Copy link keeps its width when it switches to Copied */
+.copy-button {
+  min-width: 96px;
+}
+
+/* Guests: a link that exists but can no longer be shown, drawn as a locked field */
+
+.link-masked {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: help;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.mask-bar {
+  width: 38%;
+  height: 8px;
+  background: var(--border);
+}
+
+.mask-bar.short {
+  width: 18%;
+}
+
+/* A small tooltip on hover or keyboard focus */
+
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip-wrap[data-tip]:hover::after,
+.tooltip-wrap[data-tip]:focus-within::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  z-index: 10;
+  width: max-content;
+  max-width: 340px;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  background: var(--text);
+  color: var(--on-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.th-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tip-button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.tip-button:hover {
+  color: var(--text);
+}
+
+.access-card button.back-to-guest {
+  justify-self: center;
+}
+
+
+.mask-hint {
+  color: var(--text);
+  animation: hint-fade 4s ease forwards;
+}
+
+@keyframes hint-fade {
+  0%, 85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-hint {
+    animation: none;
+  }
+}
+
+/* Short notes wrap into even lines, so no single word is left on the last one. */
+.balanced {
+  text-wrap: balance;
+}
+
+/* Action results with a close button */
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.message p {
+  flex: 1;
+  min-width: 0;
+}
+
+.message .message-close {
+  width: 22px;
+  height: 22px;
+  margin: -1px -4px -1px 0;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.message .message-close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 1;
+}
+
+/* Past links share one box: an icon, skeleton bars, and a short label. */
+
+.link-masked .mask-label {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.link-masked.used,
+.link-masked.dead {
+  cursor: default;
+}
+
+.link-masked.used .icon {
+  color: var(--success);
+}
+
+.link-masked.dead {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.link-masked.dead .mask-bar {
+  opacity: 0.45;
+}
+
+.link-masked.hidden-link:hover {
+  border-color: var(--muted);
+}
+
+/* Tooltip that opens below its icon, lined up to the right, for longer text near the right edge */
+.tooltip-wrap.tip-below[data-tip]:hover::after,
+.tooltip-wrap.tip-below[data-tip]:focus-within::after {
+  top: calc(100% + 6px);
+  right: -8px;
+  left: auto;
+  width: 280px;
+  transform: none;
+}
+
+/* After the first choice: the call takes the full width, and the choice card
+   sits beside Status on the Consent record tab, with the history below. */
+
+.meeting-grid.stage-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.record-grid.with-choices {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "choices"
+    "status"
+    "history";
+}
+
+/* On the Consent record tab: the title on the left and the saved choice on the right of the
+   same line, the notice at full width, and the buttons under it on the right. */
+.record-grid.with-choices .consent {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+}
+
+.record-grid.with-choices .consent > .consent-actions {
+  display: contents;
+}
+
+.record-grid.with-choices .consent > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.record-grid.with-choices .saved-state {
+  grid-column: 2;
+  grid-row: 1;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.record-grid.with-choices .consent > .notice,
+.record-grid.with-choices .consent-actions > :not(.saved-state) {
+  grid-column: 1 / -1;
+}
+
+.record-grid.with-choices .choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.record-grid.with-choices .choices button {
+  width: auto;
+  min-width: 180px;
+}
+
+.history-card td.mono {
+  white-space: nowrap;
+}
+
+.record-grid.with-choices .status-card {
+  grid-area: status;
+}
+
+.record-grid.with-choices .consent {
+  grid-area: choices;
+}
+
+.record-grid.with-choices .history-card {
+  grid-area: history;
+}
+
+@media (max-width: 900px) {
+  .record-grid.with-choices {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "choices"
+      "status"
+      "history";
+  }
+}
+
+/* Status: the four status lines and the details sit side by side where there is room. */
+@media (min-width: 900px) {
+  .status-card {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .status-card > h2,
+  .status-card > .warning {
+    grid-column: 1 / -1;
+  }
+
+  .status-card .facts-rows {
+    padding-top: 0;
+    padding-left: 32px;
+    border-top: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .status-card .facts-rows > div {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+}
+
+/* Meeting Overview: Details as one horizontal strip under the call. The session ID gets
+   the most room so it stays on one line where it can. */
+@media (min-width: 900px) {
+  .details .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+
+.consent-actions {
+  display: grid;
+  gap: 12px;
+}
+
+/* Navbar light/dark toggle: a square button the same height as Sign out */
+.theme-toggle {
+  width: 30px;
+  padding: 0;
+}
+
+/* The saved choice reads as a state: a small label over a pill. */
+.saved-state {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.saved-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.saved-state .pill {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+
+/* A heading with an action on the right of the same line */
+.spread-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+/* Participant: the meeting has ended, with the consent record download */
+.ended-card {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 320px;
+  padding: 32px;
+  text-align: center;
+}
+
+.ended-card h2 {
+  font-size: 18px;
+}
+
+.ended-card button {
+  margin-top: 8px;
+}
+
+/* Back to the meetings list, shown on an ended meeting */
+.back-link {
+  justify-self: start;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+/* Participant waiting for a meeting: a faded outline of the meeting page with the message on top */
+.meeting-skeleton {
+  display: grid;
+  gap: 20px;
+}
+
+.meeting-skeleton .skeleton {
+  background: var(--border);
+}
+
+.sk-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sk-title {
+  width: min(340px, 60%);
+  height: 28px;
+  border-radius: var(--radius-control);
+}
+
+.sk-pill {
+  width: 56px;
+  height: 22px;
+}
+
+.sk-tabs {
+  display: flex;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sk-tab {
+  width: 64px;
+  height: 12px;
+}
+
+.sk-tab.wide {
+  width: 112px;
+}
+
+.sk-stage {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  padding: 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.sk-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.sk-line {
+  width: 50%;
+  height: 14px;
+}
+
+.sk-line.short {
+  width: 35%;
+  height: 10px;
+}
+
+.sk-notice {
+  height: 132px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--text) 12%, var(--surface));
+}
+
+.sk-button {
+  height: 36px;
+  border-radius: var(--radius-control);
+}
+
+/* Consent record tab: the Recording notice card is drawn inverted (black in light mode, light in
+   dark mode) so it stands out. It does this by swapping the color tokens inside the card. */
+.record-grid.with-choices .consent {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #1f1f1f;
+  --text: #ededed;
+  --on-text: #0a0a0a;
+  --muted: #a1a1a1;
+  --placeholder: #707070;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --success: #5bd07c;
+  --success-bg: #0d2615;
+  --danger: #ff6b70;
+  --danger-bg: #2b1112;
+  --danger-border: #5a2426;
+  --warning: #f5a742;
+  --warning-bg: #2b1d06;
+  --info: #52a8ff;
+  --info-bg: #0b2140;
+  color-scheme: dark;
+  border-color: var(--surface);
+  background: var(--surface);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .record-grid.with-choices .consent {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --text: #171717;
+  --on-text: #ffffff;
+  --muted: #666666;
+  --placeholder: #a3a3a3;
+  --border: #ebebeb;
+  --border-strong: #e5e5e5;
+  --success: #107d32;
+  --success-bg: #e8f7ec;
+  --danger: #cb2a2f;
+  --danger-bg: #fdeceb;
+  --danger-border: #f5c6c4;
+  --warning: #a35200;
+  --warning-bg: #fff4d6;
+  --info: #0068d6;
+  --info-bg: #ebf5ff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .record-grid.with-choices .consent {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f2f2f2;
+    --text: #171717;
+    --on-text: #ffffff;
+    --muted: #666666;
+    --placeholder: #a3a3a3;
+    --border: #ebebeb;
+    --border-strong: #e5e5e5;
+    --success: #107d32;
+    --success-bg: #e8f7ec;
+    --danger: #cb2a2f;
+    --danger-bg: #fdeceb;
+    --danger-border: #f5c6c4;
+    --warning: #a35200;
+    --warning-bg: #fff4d6;
+    --info: #0068d6;
+    --info-bg: #ebf5ff;
+    color-scheme: light;
+  }
+}
+
+/* Details: the session ID on its own line under the short facts, with Export on the right edge */
+.session-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.session-row .facts {
+  display: block;
+  min-width: 0;
+}
+
+/* Sign in: the meeting page outline sits faded behind the form, fading out toward the bottom. */
+.access-scene {
+  position: relative;
+  min-height: calc(100vh - 61px);
+  overflow: hidden;
+}
+
+.access-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 95%);
+}
+
+.access-scene .access {
+  position: relative;
+}
+
+.access-scene .access-card {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* New meeting dialog: who to expect, as one bordered list */
+.expected {
+  display: grid;
+  gap: 10px;
+}
+
+.expected h3 {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.expected-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  list-style: none;
+}
+
+.expected-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.expected-list li:last-child {
+  border-bottom: none;
+}
+
+.expected-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.expected-name.muted {
+  font-weight: 400;
+}
+
+.avatar.ghost {
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.expected-list .expected-note {
+  min-height: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}

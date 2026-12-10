@@ -1,0 +1,584 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "f3319a15-3e0c-41f8-bb92-ebb990c6a08b",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "consent_decisions": {
+      "name": "consent_decisions",
+      "columns": {
+        "customer_id": {
+          "name": "customer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ledger_id": {
+          "name": "ledger_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "purpose_id": {
+          "name": "purpose_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "submission_id": {
+          "name": "submission_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "notice_version": {
+          "name": "notice_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "choice": {
+          "name": "choice",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "confirmation_status": {
+          "name": "confirmation_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "record_id": {
+          "name": "record_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "consent_decisions_pkey": {
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "session_id",
+            "participant_id",
+            "purpose_id"
+          ],
+          "name": "consent_decisions_pkey"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "consent_decisions_ledger_id_check": {
+          "name": "consent_decisions_ledger_id_check",
+          "value": "ledger_id GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'"
+        },
+        "consent_decisions_revision_check": {
+          "name": "consent_decisions_revision_check",
+          "value": "typeof(revision) = 'integer' AND revision > 0"
+        },
+        "consent_decisions_choice_check": {
+          "name": "consent_decisions_choice_check",
+          "value": "choice IN ('accept', 'decline', 'withdraw')"
+        },
+        "consent_decisions_source_check": {
+          "name": "consent_decisions_source_check",
+          "value": "source IN ('fake-ledger', 'ledger')"
+        },
+        "consent_decisions_confirmation_status_check": {
+          "name": "consent_decisions_confirmation_status_check",
+          "value": "confirmation_status IN ('pending', 'confirmed', 'failed', 'unknown')"
+        },
+        "consent_decisions_check": {
+          "name": "consent_decisions_check",
+          "value": "record_id IS NULL OR confirmation_status IN ('pending', 'confirmed')"
+        },
+        "consent_decisions_check1": {
+          "name": "consent_decisions_check1",
+          "value": "record_id IS NOT NULL OR confirmation_status <> 'confirmed'"
+        }
+      }
+    },
+    "consent_receipts": {
+      "name": "consent_receipts",
+      "columns": {
+        "submission_id": {
+          "name": "submission_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ledger_id": {
+          "name": "ledger_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "purpose_id": {
+          "name": "purpose_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "confirmation_status": {
+          "name": "confirmation_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "record_id": {
+          "name": "record_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "choice": {
+          "name": "choice",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notice_version": {
+          "name": "notice_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {
+        "consent_receipts_session_idx": {
+          "name": "consent_receipts_session_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "session_id",
+            "participant_id",
+            "purpose_id"
+          ],
+          "isUnique": false
+        },
+        "consent_receipts_participant_idx": {
+          "name": "consent_receipts_participant_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "participant_id"
+          ],
+          "isUnique": false
+        },
+        "consent_receipts_unresolved_idx": {
+          "name": "consent_receipts_unresolved_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "created_at"
+          ],
+          "isUnique": false,
+          "where": "confirmation_status <> 'confirmed'"
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "consent_receipts_ledger_id_check": {
+          "name": "consent_receipts_ledger_id_check",
+          "value": "ledger_id GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'"
+        },
+        "consent_receipts_created_at_check": {
+          "name": "consent_receipts_created_at_check",
+          "value": "created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9].[0-9][0-9][0-9]Z'"
+        },
+        "consent_receipts_confirmation_status_check": {
+          "name": "consent_receipts_confirmation_status_check",
+          "value": "confirmation_status IN ('pending', 'confirmed', 'failed', 'unknown')"
+        },
+        "consent_receipts_choice_check": {
+          "name": "consent_receipts_choice_check",
+          "value": "choice IN ('accept', 'decline', 'withdraw')"
+        },
+        "consent_receipts_check": {
+          "name": "consent_receipts_check",
+          "value": "record_id IS NOT NULL OR confirmation_status <> 'confirmed'"
+        },
+        "consent_receipts_check1": {
+          "name": "consent_receipts_check1",
+          "value": "(confirmation_status = 'confirmed') = (choice IS NULL AND notice_version IS NULL)"
+        }
+      }
+    },
+    "recording_jobs": {
+      "name": "recording_jobs",
+      "columns": {
+        "egress_id": {
+          "name": "egress_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ledger_id": {
+          "name": "ledger_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "purpose_id": {
+          "name": "purpose_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "requested_path": {
+          "name": "requested_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "storage_reference": {
+          "name": "storage_reference",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "stop_requested": {
+          "name": "stop_requested",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {
+        "recording_jobs_session_idx": {
+          "name": "recording_jobs_session_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "session_id",
+            "participant_id"
+          ],
+          "isUnique": false
+        },
+        "recording_jobs_participant_idx": {
+          "name": "recording_jobs_participant_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "participant_id"
+          ],
+          "isUnique": false
+        },
+        "recording_jobs_unfinished_idx": {
+          "name": "recording_jobs_unfinished_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "created_at"
+          ],
+          "isUnique": false,
+          "where": "status IN ('starting', 'active', 'ending', 'unrecognized')"
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "recording_jobs_ledger_id_check": {
+          "name": "recording_jobs_ledger_id_check",
+          "value": "ledger_id GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'"
+        },
+        "recording_jobs_created_at_check": {
+          "name": "recording_jobs_created_at_check",
+          "value": "created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9].[0-9][0-9][0-9]Z'"
+        },
+        "recording_jobs_status_check": {
+          "name": "recording_jobs_status_check",
+          "value": "status IN ('starting', 'active', 'ending', 'complete', 'failed', 'aborted', 'limit_reached', 'unrecognized')"
+        },
+        "recording_jobs_stop_requested_check": {
+          "name": "recording_jobs_stop_requested_check",
+          "value": "stop_requested IN (0, 1)"
+        }
+      }
+    },
+    "recording_starts": {
+      "name": "recording_starts",
+      "columns": {
+        "recording_id": {
+          "name": "recording_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ledger_id": {
+          "name": "ledger_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "purpose_id": {
+          "name": "purpose_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "requested_path": {
+          "name": "requested_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "requested_at": {
+          "name": "requested_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "egress_id": {
+          "name": "egress_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {
+        "recording_starts_unresolved_idx": {
+          "name": "recording_starts_unresolved_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "session_id",
+            "participant_id"
+          ],
+          "isUnique": true,
+          "where": "outcome = 'requested'"
+        },
+        "recording_starts_session_idx": {
+          "name": "recording_starts_session_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "session_id",
+            "participant_id"
+          ],
+          "isUnique": false
+        },
+        "recording_starts_participant_idx": {
+          "name": "recording_starts_participant_idx",
+          "columns": [
+            "customer_id",
+            "ledger_id",
+            "participant_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "recording_starts_ledger_id_check": {
+          "name": "recording_starts_ledger_id_check",
+          "value": "ledger_id GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'"
+        },
+        "recording_starts_requested_at_check": {
+          "name": "recording_starts_requested_at_check",
+          "value": "requested_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9].[0-9][0-9][0-9]Z'"
+        },
+        "recording_starts_outcome_check": {
+          "name": "recording_starts_outcome_check",
+          "value": "outcome IN ('requested', 'started', 'not-started', 'unmatched')"
+        },
+        "recording_starts_check": {
+          "name": "recording_starts_check",
+          "value": "(outcome = 'started') = (egress_id IS NOT NULL)"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

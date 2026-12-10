@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Private demo connection files and reports.
+.local/
+
+# Local npm configuration can contain registry credentials.
+.npmrc
+
+# Packages built with npm pack.
+*.tgz
+
+# Local SQLite databases.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# SQLite databases and lock files created by the meeting app
+data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.sqlite3.lock
